@@ -1,0 +1,158 @@
+/* Zen Agent native chrome dock (Split / Slide / Float) & tab badges */
+
+#zen-agent-dock {
+  --za-width: 400px;
+  --za-bg: rgba(20, 20, 23, 0.94);
+  --za-border: rgba(255, 255, 255, 0.1);
+  --za-shadow: -8px 0 32px rgba(0, 0, 0, 0.38);
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: var(--za-width);
+  min-width: 300px;
+  max-width: 720px;
+  height: 100%;
+  background: var(--za-bg);
+  border-left: 1px solid var(--za-border);
+  backdrop-filter: blur(24px) saturate(140%);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  z-index: 40;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@media (prefers-color-scheme: light) {
+  #zen-agent-dock {
+    --za-bg: rgba(248, 249, 251, 0.95);
+    --za-border: rgba(15, 23, 42, 0.11);
+    --za-shadow: -8px 0 28px rgba(15, 23, 42, 0.14);
+  }
+}
+
+#zen-agent-dock[hidden="true"],
+#zen-agent-dock.za-hidden {
+  display: none !important;
+}
+
+/* Split mode: sits naturally inside #browser alongside the webpage */
+#zen-agent-dock[data-mode="split"] {
+  position: relative;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Slide mode: overlays the right edge and slides in/out smoothly */
+#zen-agent-dock[data-mode="slide"] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  box-shadow: var(--za-shadow);
+  transform: translateX(0);
+}
+
+#zen-agent-dock[data-mode="slide"].za-collapsed {
+  display: flex !important;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(calc(100% + 12px));
+}
+
+/* Float mode: detached rounded glass card */
+#zen-agent-dock[data-mode="float"] {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: auto;
+  border: 1px solid var(--za-border);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+#zen-agent-dock.za-drag-over {
+  outline: 2px solid #60a5fa;
+  outline-offset: -2px;
+}
+
+#zen-agent-resizer {
+  width: 5px;
+  cursor: ew-resize;
+  flex-shrink: 0;
+  background: transparent;
+  transition: background 140ms ease;
+}
+
+#zen-agent-resizer:hover,
+#zen-agent-resizer.za-resizing {
+  background: rgba(96, 165, 250, 0.45);
+}
+
+#zen-agent-browser {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
+
+/* Right-edge hover stick for Slide mode */
+#zen-agent-edge-stick {
+  position: fixed;
+  top: 18%;
+  right: 0;
+  width: 8px;
+  height: 64%;
+  z-index: 39;
+  background: transparent;
+  transition: background 150ms ease;
+}
+
+#zen-agent-edge-stick:hover {
+  background: linear-gradient(to left, rgba(96, 165, 250, 0.35), transparent);
+}
+
+/* Hidden background (ghost) tabs used by the agent without cluttering sidebar */
+.tabbrowser-tab[data-zen-agent-ghost="true"] {
+  display: none !important;
+  visibility: collapse !important;
+}
+
+/* Live working indicator on tabs currently used by an agent */
+.tabbrowser-tab[data-zen-agent-busy="true"] .tab-background {
+  box-shadow: inset 0 0 0 1.5px rgba(96, 165, 250, 0.72) !important;
+  animation: za-tab-glow 1.8s ease-in-out infinite;
+}
+
+.tabbrowser-tab[data-zen-agent-busy="true"] .tab-content::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #60a5fa;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.9);
+  margin-inline-start: 6px;
+  flex-shrink: 0;
+}
+
+@keyframes za-tab-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1.5px rgba(96, 165, 250, 0.42);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1.5px rgba(96, 165, 250, 0.92);
+  }
+}
+
+/* Toolbar toggle button */
+#zen-agent-toggle-btn {
+  list-style-image: none;
+}
+
+#zen-agent-toggle-btn .toolbarbutton-icon {
+  width: 16px;
+  height: 16px;
+}

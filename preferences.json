@@ -1,0 +1,13 @@
+[
+  {
+    "property": "zen.agent.defaultMode",
+    "label": "Default panel layout mode",
+    "type": "dropdown",
+    "defaultValue": "split",
+    "options": [
+      { "label": "Split", "value": "split" },
+      { "label": "Slide (auto-hide)", "value": "slide" },
+      { "label": "Float", "value": "float" }
+    ]
+  }
+]

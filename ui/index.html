@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zen Agent</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="agent-select" class="agent-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="choice-menu">
+            <span id="zen-dot" class="status-dot offline"></span>
+            <span class="agent-name">Agent</span>
+            <span class="chevron"></span>
+          </button>
+          <button id="btn-new-chat" class="icon-btn" title="New chat" aria-label="New chat"></button>
+          <div class="session-menu-wrap">
+            <button
+              id="btn-sessions"
+              class="session-trigger"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="session-popover"
+              aria-expanded="false"
+              title="Switch or delete chats"
+            >
+              <span id="chat-icon"></span>
+              <span id="session-trigger-label" class="session-trigger-label">New chat</span>
+              <span id="session-trigger-count" class="session-count hidden"></span>
+              <span id="session-trigger-chevron" class="session-chevron"></span>
+            </button>
+            <div id="session-popover" class="popup session-popover hidden" role="dialog" aria-label="Chats"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="mode-group" role="group" aria-label="Panel layout">
+            <button class="mode-btn" data-mode="split" title="Split panel beside page"></button>
+            <button class="mode-btn" data-mode="slide" title="Slide panel (auto-hides)"></button>
+            <button class="mode-btn" data-mode="float" title="Floating panel"></button>
+          </div>
+          <button id="btn-close-panel" class="icon-btn" title="Hide panel" aria-label="Hide panel"></button>
+        </div>
+      </header>
+
+      <div id="choice-menu" class="popup choice-menu hidden" role="listbox"></div>
+      <div id="account-bar" class="account-bar hidden"></div>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <div id="banner" class="banner hidden"></div>
+
+      <main id="stream" class="stream" role="log" aria-live="polite"></main>
+
+      <footer class="composer-wrap">
+        <div id="ghost-bar" class="ghost-bar hidden"></div>
+        <div id="mention-picker" class="popup mention-picker hidden" role="listbox" aria-label="Mention a tab"></div>
+
+        <div id="composer-card" class="composer-card">
+          <div id="chips-row" class="chips-row"></div>
+
+          <textarea
+            id="composer-input"
+            class="composer-input"
+            rows="1"
+            aria-label="Message"
+            aria-controls="mention-picker"
+            aria-autocomplete="list"
+            placeholder="Ask about this tab…"
+            spellcheck="true"
+          ></textarea>
+
+          <div class="composer-bar">
+            <div class="composer-bar-left">
+              <button id="btn-mention" class="chip-action" title="Mention open tab (@)" aria-label="Mention a tab" aria-controls="mention-picker" aria-expanded="false">
+                <span>@</span>
+              </button>
+              <div id="config-controls" class="config-controls"></div>
+            </div>
+
+            <div class="composer-bar-right">
+              <span id="turn-timer" class="turn-timer hidden"></span>
+              <button id="btn-stop" class="stop-btn hidden" title="Stop current run" aria-label="Stop"></button>
+              <button id="btn-send" class="send-btn" title="Send" aria-label="Send"></button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <template id="landscape">
+      <svg class="landscape" viewBox="0 0 280 88" aria-hidden="true">
+        <defs>
+          <linearGradient id="mist" x2="0" y2="1">
+            <stop stop-color="currentColor" stop-opacity=".85"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".12"/>
+          </linearGradient>
+        </defs>
+        <circle class="sun" cx="148" cy="33" r="20"/>
+        <path opacity=".24" fill="currentColor" d="M0 49 40 37 61 39 85 31 97 33 115 26 150 45 172 34 182 36 200 27 225 33 250 26 280 38V61H0Z"/>
+        <path fill="url(#mist)" d="M0 30 28 37 43 34 60 41 73 39 94 46 109 45 132 51 149 53 182 41 197 43 229 32 247 37 280 28V62H0Z"/>
+        <path fill="currentColor" opacity=".8" d="M0 41 31 45 55 42 79 50 86 49 113 58 135 61H0Zm280-4-38 12-13-2-26 8-7-1-36 7h120Z"/>
+        <g fill="none" stroke="currentColor" stroke-linecap="round">
+          <path opacity=".55" d="M25 62h230M50 66h61m69 0h46M80 71h30m54 2h30m-83 6h21"/>
+          <path class="sun" stroke="currentColor" d="M134 65h28m-35 3h26m-10 4h15m-19 4h9"/>
+          <path d="M90 18q4-1 6 2 2-4 6-4m-23 8q3-1 5 1 1-3 4-3"/>
+        </g>
+      </svg>
+    </template>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

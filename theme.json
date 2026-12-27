@@ -1,0 +1,22 @@
+{
+  "id": "zen-agent",
+  "name": "Zen Agent",
+  "description": "Zendia-inspired native AI agent side panel (Split / Slide / Float) with ghost background tabs, @tab mentions, steering, and universal ACP CLI bridge (agy, gemini-cli, OpenCode, Claude Code, Codex).",
+  "homepage": "https://github.com/SkyFallik/zen-agent",
+  "preferences": "preferences.json",
+  "style": {
+    "chrome": "zen-mod/zen-agent.css"
+  },
+  "scripts": {
+    "zen-mod/zen-agent.uc.mjs": {
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  },
+  "readme": "https://raw.githubusercontent.com/SkyFallik/zen-agent/main/README.md",
+  "author": "SkyFallik",
+  "version": "0.1.0",
+  "tags": ["ai", "agent", "acp", "mcp", "sidebar", "zen", "zendia"],
+  "createdAt": "2026-12-27",
+  "updatedAt": "2026-12-27",
+  "fork": ["zen"]
+}

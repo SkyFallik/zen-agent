@@ -1,0 +1,51 @@
+{
+    "name":  "zen-agent",
+    "version":  "0.1.0",
+    "description":  "Native Zendia-style AI agent side panel and ACP browser bridge for Zen Browser",
+    "license":  "MIT",
+    "type":  "module",
+    "engines":  {
+                    "node":  ">=22.12.0"
+                },
+    "scripts":  {
+                    "build":  "node scripts/build.mjs",
+                    "dev":  "tsx bridge/src/index.ts",
+                    "start":  "node dist/bridge/index.js",
+                    "typecheck":  "tsc --noEmit",
+                    "install:zen":  "powershell -ExecutionPolicy Bypass -File scripts/install-zen.ps1",
+                    "uninstall:zen":  "powershell -ExecutionPolicy Bypass -File scripts/uninstall-zen.ps1",
+                    "install:zen:unix":  "bash scripts/install-zen.sh",
+                    "uninstall:zen:unix":  "bash scripts/uninstall-zen.sh"
+                },
+    "dependencies":  {
+                         "@agentclientprotocol/sdk":  "^2.16.1",
+                         "@modelcontextprotocol/sdk":  "^1.32.3",
+                         "ws":  "^8.23.4",
+                         "zod":  "^3.25.0"
+                     },
+    "devDependencies":  {
+                            "@types/node":  "^22.15.0",
+                            "@types/ws":  "^8.18.1",
+                            "esbuild":  "^0.25.4",
+                            "tsx":  "^4.19.4",
+                            "typescript":  "^5.8.3"
+                        },
+    "author":  "SkyFallik",
+    "homepage":  "https://github.com/SkyFallik/zen-agent#readme",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/SkyFallik/zen-agent.git"
+                   },
+    "bugs":  {
+                 "url":  "https://github.com/SkyFallik/zen-agent/issues"
+             },
+    "keywords":  [
+                     "zen-browser",
+                     "firefox",
+                     "acp",
+                     "mcp",
+                     "ai-agent",
+                     "sidebar",
+                     "userchrome"
+                 ]
+}
